@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 type Company = {
   name: string;
   description: string;
@@ -21,6 +23,14 @@ type Props = {
 };
 
 const JobListing = ({ job }: Props) => {
+  const [showFullDescription, setShowFullDescription] = useState(false);
+
+  let description = job.description;
+
+  if (!showFullDescription) {
+    description = description.substring(0, 90) + '...';
+  }
+
   return (
     <div className="bg-white rounded-xl shadow-md relative">
       <div className="p-4">
@@ -30,7 +40,10 @@ const JobListing = ({ job }: Props) => {
         </div>
 
         <div className="mb-5">
-          {job.description}
+          {description}
+          <button onClick={ () => setShowFullDescription((prevState) => !prevState)} className="text-indigo-500 mb-5 hover:text-indigo-600">
+            { showFullDescription ? 'Less' : "More" }
+          </button>
         </div>
 
         <h3 className="text-indigo-500 mb-2">{job.salary} / Year</h3>
@@ -44,7 +57,7 @@ const JobListing = ({ job }: Props) => {
           </div>
           <a
             href={`/job/${job.id}`}
-            className="h-[36px] bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg text-center text-sm"
+            className="h-9 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg text-center text-sm"
           >
             Read More
           </a>
