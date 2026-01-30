@@ -83,34 +83,6 @@
         "contactEmail": "contact@ipsumlorem.com",
         "contactPhone": "555-555-5555"
       }
-    },
-    {
-      "id": "6782",
-      "title": "Quasi quasi fugiat ",
-      "type": "Internship",
-      "location": "Dolores esse natus ",
-      "description": "Quis occaecat volupt",
-      "salary": "$90K - 100K",
-      "company": {
-        "name": "Hurley Dixon Co",
-        "description": "Quia voluptates rem ",
-        "contactEmail": "penax@mailinator.com",
-        "contactPhone": "+1 (976) 922-1724"
-      }
-    },
-    {
-      "id": "9ec5",
-      "title": "Fugiat ad id commod",
-      "type": "Remote",
-      "location": "Saepe et labore est ",
-      "description": "Velit est ullam in ",
-      "salary": "$50K - 60K",
-      "company": {
-        "name": "Miranda and Kim Traders",
-        "description": "Quis quis dolorum re",
-        "contactEmail": "taqygelegi@mailinator.com",
-        "contactPhone": "+1 (906) 785-1892"
-      }
     }
   ]
 }
