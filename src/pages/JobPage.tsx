@@ -1,5 +1,6 @@
 import { FaArrowLeft, FaMapMarker } from 'react-icons/fa';
 import { useParams, useLoaderData, Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const JobPage = ({ deleteJob }) => {
   const { id } = useParams();
@@ -38,6 +39,8 @@ const JobPage = ({ deleteJob }) => {
     if (!confirm) return;
 
     deleteJob(jobId);
+    
+    toast.success('Job deleted successfully');
 
     navigate('/jobs');
 
