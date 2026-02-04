@@ -10,6 +10,7 @@ import EditJobPage from './pages/EditJobPage';
 
 
 const App = () => {
+  // Test
   const addJob = async (newJob) => {
     const res = await fetch('/api/jobs/', {
       method: 'POST',
