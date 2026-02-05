@@ -1,4 +1,4 @@
-import { Route, createBrowserRouter, createRoutesFromElements, RouterProvider } from 'react-router-dom';
+import { Route, createBrowserRouter, createRoutesFromElements, RouterProvider, BrowserRouter, Routes } from 'react-router-dom';
 
 import HomePage from './pages/HomePage';
 import MainLayout from './layouts/MainLayout';
@@ -43,7 +43,7 @@ const App = () => {
     return;
   }
 
-  const router = createBrowserRouter(
+  /* const router = createBrowserRouter(
     createRoutesFromElements(
       <Route path='/' element={<MainLayout />}>
         <Route index element={<HomePage />} />
@@ -57,7 +57,20 @@ const App = () => {
   );
 
 
-  return <RouterProvider router={router} />
+  return <RouterProvider router={router} /> */
+
+  return <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<MainLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path='/jobs' element={<JobsPage />} />
+        <Route path='/add-job' element={<AddJobPage addJobSubmit={addJob} />} />
+        <Route path='/edit-job/:id' element={<EditJobPage updateJobSubmit={ updateJob } />} loader={jobLoader} />
+        <Route path='/jobs/:id' element={<JobPage deleteJob={ deleteJob } />} loader={jobLoader} />
+        <Route path='/*' element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>
 }
 
 export default App
